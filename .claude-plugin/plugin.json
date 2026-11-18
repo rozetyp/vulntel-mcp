@@ -1,0 +1,48 @@
+{
+  "name": "vulntel",
+  "displayName": "vulntel",
+  "version": "1.2.0",
+  "description": "Vulnerability intelligence and bug-bounty mechanics for your agent: the hosted vulntel MCP server (13 tools, nine work without a key) plus the bug-bounty-hunting skill. For authorized security research.",
+  "author": {
+    "name": "rozetyp",
+    "url": "https://vulntel.com/about"
+  },
+  "homepage": "https://vulntel.com",
+  "repository": "https://github.com/rozetyp/vulntel-mcp",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "bug-bounty",
+    "cve",
+    "vulnerability-intelligence",
+    "kev",
+    "epss",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://vulntel.com/tools",
+  "supportUrl": "https://github.com/rozetyp/vulntel-mcp/issues",
+  "privacyPolicyUrl": "https://vulntel.com/data-handling",
+  "skills": [
+    "./bug-bounty-hunting"
+  ],
+  "mcpServers": {
+    "vulntel": {
+      "type": "http",
+      "url": "https://mcp.vulntel.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "vulntel API key (optional)",
+      "description": "Leave empty to use the nine keyless tools (25 calls a day per IP). A free key from https://mcp.vulntel.com/signup unlocks all 13.",
+      "required": false,
+      "default": "",
+      "sensitive": true
+    }
+  }
+}

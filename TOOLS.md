@@ -425,5 +425,19 @@ new_in_scope(days=7)   // 2026-11-03
 
 ---
 
+## Prompts
+
+Besides the 13 tools, the server publishes four prompts (MCP `prompts/list`, keyless), which clients show as slash
+commands. Each returns one user message that sequences existing tools; the agent still reads every result.
+
+| Prompt | Arguments | Sequence |
+|---|---|---|
+| `hunt` | `host` (required), `program` | observe (poll until ready) → hunt_plan → check_technology → program_outcome_prior → find_attack_approaches → verify_cve_claim |
+| `check-banner` | `banner` (required, verbatim) | check_technology (read `distro_fix`) → enrich_cve for what remains → verify_cve_claim |
+| `triage-cve` | `cve_id` (required), `product`, `version` | enrich_cve → verify_cve_claim → priority with preconditions |
+| `new-scope` | `days` (default 7), `platform` | new_in_scope → group by program → pick three assets |
+
+---
+
 For **authorized, defensive** security research and bug-bounty triage. Output is decision support,
 not a substitute for your own verification, and never a working exploit built for your target.

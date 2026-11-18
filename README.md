@@ -172,6 +172,17 @@ It surfaces the move and the precedent; **the target decides what survives.** Th
 
 ## Connect, free
 
+**Claude Code, one install for the server and the bug-bounty skill:**
+
+```
+/plugin install vulntel --marketplace rozetyp/vulntel-mcp
+```
+
+On Claude Code older than 2.1.275: `/plugin marketplace add rozetyp/vulntel-mcp`, then `/plugin install vulntel@vulntel`.
+It asks for an optional API key (leave it empty for the nine keyless tools) and keeps it in your system's secure storage.
+
+**Or just the server:**
+
 ```
 claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp \
   --header "Authorization: Bearer <YOUR_KEY>"
@@ -192,6 +203,19 @@ Or any MCP client (`mcp.json`):
 ```
 
 **Try it first with no key:** `claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp`. Nine of the 13 tools run 25 times a day per IP address, and each answer says how many calls are left. A free key lifts that to 60 calls a minute and adds observe, new_in_scope, assist_submission and search_public_code. See [Get a key](#get-a-key) below.
+
+## Prompts (slash commands)
+
+Four workflows that sequence the tools, shown by MCP clients as commands (in Claude Code: `/vulntel:hunt` and so on):
+
+| Prompt | Arguments | What it runs |
+|---|---|---|
+| `hunt` | `host`, optional `program` | observe → hunt_plan → check_technology → program_outcome_prior → find_attack_approaches, then verify_cve_claim before any claim |
+| `check-banner` | `banner` (verbatim) | check_technology with the distro's fixed-build verdict, enrich_cve for what remains, verify_cve_claim |
+| `triage-cve` | `cve_id`, optional `product`, `version` | enrich_cve, verify_cve_claim, an exploitation-first priority with preconditions |
+| `new-scope` | optional `days`, `platform` | new_in_scope, grouped by program, three assets to start on |
+
+The server speaks MCP 2026-07-28 (`server/discover`) and the earlier handshake versions back to 2024-11-05.
 
 ## The 13 tools
 

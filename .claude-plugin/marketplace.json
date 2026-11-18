@@ -1,0 +1,12 @@
+{
+  "name": "vulntel",
+  "description": "vulntel: vulnerability intelligence and bug-bounty mechanics for AI agents.",
+  "owner": { "name": "rozetyp", "url": "https://vulntel.com/about" },
+  "plugins": [
+    {
+      "name": "vulntel",
+      "source": "./",
+      "description": "The hosted vulntel MCP server plus the bug-bounty-hunting skill. Nine tools work without a key."
+    }
+  ]
+}
