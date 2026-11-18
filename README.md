@@ -172,16 +172,9 @@ It surfaces the move and the precedent; **the target decides what survives.** Th
 
 ## Connect, free
 
-**Claude Code, one install for the server and the bug-bounty skill:**
+**Claude (claude.ai):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=vulntel&connectorUrl=https%3A%2F%2Fmcp.vulntel.com%2Fmcp) opens the connector dialog prefilled. It starts on the nine keyless tools; after you [get a key](https://mcp.vulntel.com/signup), the key page has the same button with your key in it.
 
-```
-/plugin install vulntel --marketplace rozetyp/vulntel-mcp
-```
-
-On Claude Code older than 2.1.275: `/plugin marketplace add rozetyp/vulntel-mcp`, then `/plugin install vulntel@vulntel`.
-It asks for an optional API key (leave it empty for the nine keyless tools) and keeps it in your system's secure storage.
-
-**Or just the server:**
+**Claude Code:**
 
 ```
 claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp \
