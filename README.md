@@ -10,6 +10,8 @@ A curated, hosted MCP corpus: **~422,000 CVEs**, fused from **NVD + CISA KEV + F
 
 > **Free.** Try it with no key (nine tools, 25 calls a day per IP address), then [get a key](https://mcp.vulntel.com/signup): enter your email and your personal key is sent over. Tell me what you are hunting.
 
+> **New in bug-bounty scope, weekly:** [vulntel.com/scope](https://vulntel.com/scope) lists the assets that newly entered public HackerOne, Bugcrowd, Intigriti and YesWeHack scope each week, with re-adds and renames filtered out. Free to read and to cite.
+
 ---
 
 ## Why this, and not the next CVE wrapper
@@ -259,4 +261,4 @@ Not a scanner, not an exploit tool, not an SBOM / SCA replacement. A grounding, 
 
 For **authorized** security research and bug-bounty work, only on targets you are permitted to test. The server returns facts, not attacks; output is decision support, not a substitute for your own verification.
 
-© 2026 rozetyp. All rights reserved. This is not open source; see [LICENSE](LICENSE).
+MIT licensed, see [LICENSE](LICENSE). The hosted service at mcp.vulntel.com is free to use under the [terms](https://vulntel.com/terms).
