@@ -1,189 +1,27 @@
 <img src="logo.svg" alt="vulntel logo" width="64" align="left">
 
-# vulntel
+# vulntel: Free CVE, Exploit & Bug-Bounty Intelligence MCP Server
 
-[![try it: no key needed](https://img.shields.io/badge/try_it-no_key_needed-2ea44f)](#connect-free) ![MCP server](https://img.shields.io/badge/MCP-server-5865F2) ![corpus: 422k CVEs](https://img.shields.io/badge/corpus-422k_CVEs,_daily-1f6feb)
+[![try it: no key needed](https://img.shields.io/badge/try_it-no_key_needed-2ea44f)](#30-second-quickstart) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.vulntel%2Fmcp-5865F2)](https://registry.modelcontextprotocol.io/v0/servers?search=com.vulntel) [![Glama Connector](https://img.shields.io/badge/Glama-com.vulntel%2Fmcp-1f6feb)](https://glama.ai/mcp/connectors/com.vulntel/mcp) [![corpus: 450k CVEs](https://img.shields.io/badge/corpus-450k_CVEs,_daily-0f172a)](https://vulntel.com/tools)
 
-**Most CVE tools hand your agent raw data. This one ranks it by what's actually being exploited, finds bugs by mechanism, catches the CVEs your agent invents — and transfers attack mechanics from ~14,000 disclosed bug-bounty reports.**
+**Hosted vulnerability intelligence MCP server for AI security agents, Claude Code, Cursor, Cline, and bug-bounty workflows.** As of December 15, 2026, it fuses **450,635 CVEs** (NVD, 1,826 CISA KEV entries, 424,056 FIRST EPSS scores, OSV/GHSA, CISA SSVC, Metasploit), **670,283 Debian, Ubuntu, and Alpine distro backport fix verdicts**, and **14,648 publicly disclosed HackerOne reports** across **924 active bug-bounty programs**, refreshed daily.
 
-A curated, hosted MCP corpus: **~422,000 CVEs**, fused from **NVD + CISA KEV + FIRST EPSS + OSV/GHSA + CISA Vulnrichment (SSVC)**, plus a mechanic layer distilled from **~14,000 disclosed, paid bug-bounty reports** — refreshed daily. Not another live-API wrapper.
-
-> **Free.** Try it with no key (nine tools, 25 calls a day per IP address), then [get a key](https://mcp.vulntel.com/signup): enter your email and your personal key is sent over. Tell me what you are hunting.
-
-> **New in bug-bounty scope, weekly:** [vulntel.com/scope](https://vulntel.com/scope) lists the assets that newly entered public HackerOne, Bugcrowd, Intigriti and YesWeHack scope each week, with re-adds and renames filtered out. Free to read and to cite.
+- **Web tools (no MCP client needed):** [Server Banner & CVE Hallucination Checker](https://vulntel.com/check) · [Live Weaponized & KEV-Silent CVEs](https://vulntel.com/exploited) · [Weekly New in Bug Bounty Scope](https://vulntel.com/scope) · [924 Active Bug Bounty Programs](https://vulntel.com/scope/programs)
+- **Full docs & empirical studies:** [vulntel.com](https://vulntel.com) · [TOOLS.md](TOOLS.md) · [API & MCP comparison](https://vulntel.com/vulnerability-intelligence-api-comparison)
 
 ---
 
-## Why this, and not the next CVE wrapper
+## 30-Second Quickstart
 
-Most CVE MCP servers are thin wrappers: at query time they fan out to the same free public APIs and hand back whatever comes out. This is different in six concrete ways.
+**1. Claude Code (no API key required to try 9 tools, 25 calls/day per IP):**
 
-- **A curated, embedded corpus, not a live proxy.** One record per vulnerability, fused across NVD, OSV/GHSA and KEV through an identity graph, with roughly 2,100 vendor-qualified product aliases and embeddings for semantic search. Queried locally, ranked consistently.
-- **SSVC as priority, not just CVSS.** Priority is exploitation-first: CISA SSVC (active / automatable / total impact), KEV and EPSS drive a P1 to P4 ranking. The wrapper MCPs do not carry SSVC at all.
-- **Search by mechanism, not keywords.** Semantic search finds the same bug *class* across different products. Keyword tools structurally cannot.
-- **It fact-checks the agent.** `verify_cve_claim` catches invented CVEs and wrong attributes. This is the one that matters most right now, with hallucinated AI bug reports flooding triage, and effectively no other CVE MCP does it.
-- **Backport-aware.** Paste a server banner (`OpenSSH_8.9p1 Ubuntu-3ubuntu0.10`, `Apache/2.4.62 (Debian)`) and each CVE carries the Debian / Ubuntu / Alpine tracker's verdict for that exact build next to the upstream one. Upstream-only tools call a patched distro host vulnerable.
-- **Right vendor, and no false zeros.** "GitHub Enterprise" resolves to the right vendor, not every product that ships an "enterprise_server." A product it cannot resolve returns `resolved: false` with suggestions, never a silent `0` that reads as "not affected." A false zero is the worst answer a security tool can give.
-
-The hard part of AI-assisted security is not *finding* CVEs. It is triage, prioritization, and false positives. That is what this targets.
-
-Everything below is real output from the live server, trimmed only for length.
-
----
-
-## It fact-checks your agent
-
-The differentiator that matters most. Your agent cites `CVE-2025-99999`:
-
-```
-verify_cve_claim("CVE-2025-99999")
-  ->  exists: false    "No record in NVD / OSV / GHSA. Likely hallucinated or not-yet-published."
+```bash
+claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp
 ```
 
-Or it gets the details wrong. Claim: *"CVE-2021-44228 is a medium-severity Apache Struts bug, and it is not exploited."*
+**2. Claude.ai:** **[Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=vulntel&connectorUrl=https%3A%2F%2Fmcp.vulntel.com%2Fmcp)** opens the connector dialog prefilled.
 
-```
-verify_cve_claim("CVE-2021-44228", product="Apache Struts", severity="medium", exploited=false)
-  refuted  "not exploited"          ->  in CISA KEV (added 2021-12-10)
-  refuted  "severity medium"        ->  actual CVSS 10.0, P1
-  refuted  "affects Apache Struts"  ->  no product matching "Apache Struts"
-```
-
-The other feeds hand your agent data. This one tells you when the agent is wrong, before it reaches a report.
-
-## Priority is exploitation-first (SSVC, KEV, EPSS), not CVSS
-
-`check_technology("GitLab")` returns 792 CVEs for the product, de-duped and ranked so the exploited ones float to the top:
-
-```
-P1  KEV  EPSS 99.8   CVE-2023-7028   account-takeover: password-reset email sent to an attacker address (CVSS 10)
-P2  KEV  EPSS 98.5   CVE-2021-39935  unauthenticated SSRF via the CI Lint API
-P3       EPSS 99.7   CVE-2023-2825   unauthenticated path traversal, arbitrary file read (CVSS 10)
-P3       EPSS 99.7   CVE-2022-2992   authenticated RCE via the GitHub import API (CVSS 9.9)
-```
-
-Names that map to more than one vendor are flagged `ambiguous` (here, `gitlab` vs a `jenkins` plugin) and kept separate, never silently merged. `enrich_cve` then gives you the full SSVC picture for any one of them:
-
-```
-enrich_cve("CVE-2024-3400")   PAN-OS GlobalProtect
-  P1  KEV  CVSS 10.0  EPSS 99.95    unauthenticated command injection -> root RCE
-  SSVC          exploitation=active   automatable=yes   technical_impact=total
-  Metasploit    exploit/linux/http/panos_telemetry_cmd_exec  (rank: excellent)
-  Public PoC    44 repos   (h4x0r-dz 162 stars, W01fh4cker 90 stars, ...)
-```
-
-## Turn recon into a dig-order
-
-`hunt_plan(["craftcms 4.4", "nginx", "keycloak"])` ranks your stack by its most-exploitable bug and names where each component historically bleeds:
-
-```
-#1  craftcms 4.4    97 CVEs, 12 high-risk
-    recurring_loci   CWE-94 code injection x7 (2 exploited in the wild)  ->  probe template / eval surfaces first
-    dig here
-       P1 KEV EPSS 99.8   CVE-2025-32432   unauthenticated RCE (CVSS 10)        your 4.4 is AFFECTED, fixed in 4.14.15
-       P1 KEV EPSS 99.9   CVE-2024-56145   RCE when register_argc_argv is on    AFFECTED, fixed in 4.13.2
-
-#2  nginx           HTTP/2 Rapid Reset CVE-2023-44487 (KEV)
-#3  keycloak        recurring_loci CWE-287 auth x12.  OIDC request_uri SSRF CVE-2020-10770
-```
-
-It does not just list CVEs. It names the bug *class* a product family keeps failing at, ranked by real exploitation, and tells you whether *your version* is in range. Where to look, and what shape to expect.
-
-## Search by mechanism, across products
-
-`search_vulns(cve_id="CVE-2021-44228")`, "what else works like Log4Shell":
-
-```
-sim 0.88   CVE-2021-44832   Log4j2 JDBC Appender, JNDI LDAP RCE
-sim 0.82   CVE-2022-40145   Apache Karaf, code injection via an attacker-controlled JNDI URL
-sim 0.79   CVE-2022-34916   Apache Flume, JNDI LDAP RCE via a JMS source
-```
-
-The same JNDI-injection mechanism, surfaced across *different products*. A keyword search for "log4j" never finds Karaf or Flume. Or search a concept directly, `search_vulns("SAML SSO authentication bypass")`:
-
-```
-P3      CVSS 9.1  CVE-2024-9487   GitHub Enterprise: SAML SSO bypass via signature verification
-P3      CVSS 9.8  CVE-2025-25291  ruby-saml: auth bypass via a ReXML / Nokogiri parser differential
-P1 KEV  CVSS 9.8  CVE-2025-59718  Fortinet FortiOS / FortiProxy: signature-verification bypass
-```
-
-## See what is being exploited right now
-
-`search_vulns(days=7)`, run live today:
-
-```
-P1 KEV CVSS 10.0  CVE-2026-10520  Ivanti Sentry: unauthenticated OS command injection -> root RCE
-P1 KEV CVSS 9.3   CVE-2026-50751  Check Point: IKEv1 auth bypass, remote-access VPN without a password
-P2 KEV CVSS 8.8   CVE-2026-11645  Chrome V8: out-of-bounds read/write -> sandbox escape RCE
-```
-
-Median time from disclosure to in-the-wild exploitation is now days, not months. The Ivanti bug above carried a CISA remediation deadline in the same week it landed. `corpus_stats` on 2026-11-03: **~422,800 CVEs, ~1,770 KEV entries, data under a day old**. These figures are point-in-time and drift daily, so call `corpus_stats` yourself for the live count rather than trusting the numbers on this page.
-
-## Transfer attack mechanics from disclosed bug-bounty reports
-
-Beyond CVEs, the corpus distills **~14,000 disclosed, paid HackerOne reports** into product-agnostic *attack mechanics* — each bug's `source → sink → trigger → preconditions`, de-anchored from the product it was filed against. The premise: a vulnerability is a transferable **mechanism**, not a property of one product — so a move that paid on one stack is a checklist item on the next.
-
-`find_attack_approaches(query="ssrf reaching cloud metadata")` — the human moves that transferred, novelty-ranked, each tagged with live program-actionability:
-
-```
-Reddit         SSRF   preview_url fetches an unfiltered URL → returns metadata    program_active, pays
-U.S. DoD       SSRF   /download-url?url= fetches AWS instance metadata            program_active
-Concrete CMS   SSRF   DNS-rebind bypass → AWS IAM creds from the metadata svc     program_active
-```
-
-- `find_continuations(position=...)` — matches your *accumulated attacker position* mid-hunt to the next moves real reports played from a similar spot. Every move is `status: UNVERIFIED` with a `decisive_check` to run on the target — a legal move, never a confirmed bug.
-- `assist_submission(finding=...)` — a grounded submission brief from the closest paid precedents (validity, what's novel, an escalation playbook), with every cited report **validated against the corpus** (`citations_grounded`) so it can't smuggle a fabricated precedent.
-- `program_outcome_prior("hackerone:gitlab")` — the bug classes that historically *landed* on a program, with lift over base rate (GitLab: SSRF 3.4×, SQLi ~never).
-
-Honest about what this is: it **primes and grounds a human hunter** — it surfaces the move and the precedent. It does not find the bug for you; the target decides whether the move survives, and that's a step you still run.
-
----
-
-## The whole point: a memory of mechanics to borrow and run — not a CVE lookup
-
-The moat is **three things a stateless model cannot self-generate**, and this corpus holds all three:
-
-- **Watched over time** — priors, temporal drift (Log4Shell's affected set kept growing **+1,200 days** after publish), score stability. Your model has a training-cutoff snapshot; this has the *trajectory*.
-- **Seen many** — every disclosed mechanic and CVE mechanism, embedded, so the *same bug class* transfers across products a model would never connect: Log4Shell's JNDI lookup → Apache Karaf, Flume; an SSRF that paid on Reddit → the move to try on the next target.
-- **Live-fused recon** — `observe` recovers a host's real backend from its JS bundles and joins it to the corpus on the spot.
-
-The cardinal sin is treating it as a severity-number checker. The job is to **transfer a proven mechanic onto your target and run it** — or read a fix to *falsify* an option before you spend a probe on it.
-
-### Force your agent to reach for it — it won't on its own
-
-Left alone, an agent answers from training data: stale, and it *invents* CVE ids under pressure. Paste this operating loop into your agent's rules (`CLAUDE.md`, Cursor/Windsurf, a system prompt):
-
-```text
-You have the vulntel MCP. Your own CVE knowledge is a guess to be verified — prefer the corpus.
-Operating loop, in order:
-1. Choosing / scoping a bounty program → new_in_scope (what just entered a program's scope, re-adds filtered) and program_outcome_prior (which bug classes have actually PAID here).
-2. A live host → observe (a cache miss returns status="scanning"; call again with the same host until "ready"). Mine endpoints[], recurring_loci, the CVE join, not just two fields.
-3. A product + version → check_technology / hunt_plan (dig-order + the recurring CWE loci).
-4. Before asserting ANY CVE / "affects X" / "severity Y" / "exploited" → verify_cve_claim. Never cite from memory.
-5. Feasibility of one CVE → enrich_cve; read the MECHANISM (POST vs GET, auth-required) to judge whether it chains. How it was fixed in the wild, or who vendored the vulnerable line → search_public_code (raw hits; read them).
-6. Hunting a class → find_attack_approaches for the transferable move; RUN it on the target, don't cite it. Loop with a growing tried=.
-7. Stuck / messy position → find_continuations(position) for the by-step move; then search_vulns that class to see whether it recurs in this stack.
-8. Submitting → assist_submission; EXECUTE the techniques it transfers (referrer differential, key-reuse breadth), then file.
-9. Before trusting a "nothing found" → corpus_stats (corpus size and data age).
-Above all: a finding isn't a finding until a cheap check that would kill it has failed to.
-```
-
-It surfaces the move and the precedent; **the target decides what survives.** That last rule is the product's whole ethos — every tool ships its own kill-check (`verify_cve_claim` refutations, `UNVERIFIED` + a `decisive_check`, `ambiguous`, `citations_grounded`), so an agent can never read a narrow signal as a green light.
-
----
-
-## Connect, free
-
-**Claude (claude.ai):** [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=vulntel&connectorUrl=https%3A%2F%2Fmcp.vulntel.com%2Fmcp) opens the connector dialog prefilled. It starts on the nine keyless tools; after you [get a key](https://mcp.vulntel.com/signup), the key page has the same button with your key in it.
-
-**Claude Code:**
-
-```
-claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp \
-  --header "Authorization: Bearer <YOUR_KEY>"
-```
-
-Or any MCP client (`mcp.json`):
+**3. Cursor / Cline / Windsurf / Claude Desktop (`mcpServers` JSON):**
 
 ```json
 {
@@ -191,74 +29,132 @@ Or any MCP client (`mcp.json`):
     "vulntel": {
       "type": "http",
       "url": "https://mcp.vulntel.com/mcp",
-      "headers": { "Authorization": "Bearer <YOUR_KEY>" }
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
     }
   }
 }
 ```
+*(Omit `headers` to start keyless on 9 tools. Get a free personal key for all 13 tools at 60 calls/min at **[mcp.vulntel.com/signup](https://mcp.vulntel.com/signup)**.)*
 
-**Try it first with no key:** `claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp`. Nine of the 13 tools run 25 times a day per IP address, and each answer says how many calls are left. A free key lifts that to 60 calls a minute and adds observe, new_in_scope, assist_submission and search_public_code. See [Get a key](#get-a-key) below.
+**4. Local stdio / Docker bridge (for stdio-only MCP clients):**
 
-## Prompts (slash commands)
-
-Four workflows that sequence the tools, shown by MCP clients as commands (in Claude Code: `/vulntel:hunt` and so on):
-
-| Prompt | Arguments | What it runs |
-|---|---|---|
-| `hunt` | `host`, optional `program` | observe → hunt_plan → check_technology → program_outcome_prior → find_attack_approaches, then verify_cve_claim before any claim |
-| `check-banner` | `banner` (verbatim) | check_technology with the distro's fixed-build verdict, enrich_cve for what remains, verify_cve_claim |
-| `triage-cve` | `cve_id`, optional `product`, `version` | enrich_cve, verify_cve_claim, an exploitation-first priority with preconditions |
-| `new-scope` | optional `days`, `platform` | new_in_scope, grouped by program, three assets to start on |
-
-The server speaks MCP 2026-07-28 (`server/discover`) and the earlier handshake versions back to 2024-11-05.
-
-## The 13 tools
-
-*CVE intelligence:*
-
-| Tool | Input | Returns |
-|---|---|---|
-| `check_technology` | a product (+ version, vendor), or a server banner | ranked CVEs de-duped across NVD CPE + OSV, ambiguity-flagged; distro build verdicts for Debian / Ubuntu / Alpine banners |
-| `hunt_plan` | a recon'd stack | per-component dig-order + the recurring bug-class (CWE) loci |
-| `enrich_cve` | a CVE id | full dossier: CVSS, KEV, EPSS, SSVC, affected, Metasploit + live PoC repos |
-| `verify_cve_claim` | a CVE + asserted attributes | per-claim `supported` / `refuted` / `unverifiable` + evidence |
-| `search_vulns` | a concept, a seed CVE, or a window (+ product) | keyword + semantic fused search; a seed CVE's mechanism-siblings across products; or the newly dangerous window (published or added to KEV) |
-| `observe` | a host | live recon: stack + endpoints from the homepage and JS bundles, joined to the corpus as a dig-order |
-| `search_public_code` | an exact code string | public repos where it appears (repo / file / url) |
-| `corpus_stats` | — | corpus size and data freshness |
-
-*Bug-bounty mechanic transfer (from ~14k disclosed reports):*
-
-| Tool | Input | Returns |
-|---|---|---|
-| `find_attack_approaches` | a target / CVE / bug-class | transferable attack mechanics, novelty-ranked + live program-actionability |
-| `find_continuations` | your mid-hunt attacker position | the next moves real reports played from there, each `UNVERIFIED` + a decisive check |
-| `assist_submission` | a draft finding | grounded submission brief + escalation playbook, citation-guarded (`citations_grounded`) |
-| `program_outcome_prior` | a bug-bounty program | the bug classes that historically landed on it + lift over base rate |
-| `new_in_scope` | a window (+ platform, program, asset type) | assets that just entered a program's scope (HackerOne, Bugcrowd, Intigriti, YesWeHack), re-adds and renames filtered out, with the cached stack, repo advisories and the program's disclosed history |
-
-It lays out facts, ranked context, and transferable precedent — never an exploit or a payload. Your agent does the reasoning; the target decides what survives.
-
-**Full reference** — every argument, response field, and a live example per tool — in **[TOOLS.md](TOOLS.md)**.
-
-## Hunt with it: the skill + playbook
-
-Two **MIT-licensed** companion docs turn the corpus into landed findings, not CVE lookups: a self-contained
-Claude **[bug-bounty-hunting skill](bug-bounty-hunting/SKILL.md)** (drop the folder into `~/.claude/skills/`
-and it loads on "hunt for bugs" / "is this exploitable") and the deeper on-demand
-**[MCP playbook](bug-bounty-hunting/MCP_PLAYBOOK.md)** (per-tool gotchas, the ideation loop, the verification
-patterns). Both stand alone: see **[bug-bounty-hunting/](bug-bounty-hunting/)**.
-
-## What it is not
-
-Not a scanner, not an exploit tool, not an SBOM / SCA replacement. A grounding, prioritization and fact-check layer for AI-assisted security work.
-
-## Get a key
-
-**It is free.** Go to **[mcp.vulntel.com/signup](https://mcp.vulntel.com/signup)**, enter your email, and your personal key is sent over. Prefer to ask directly? Email [rozetyp@gmail.com](mailto:rozetyp@gmail.com?subject=vulntel%20key) with what you are working on (bounty, pentest, research). Keys are per-user, attributable and revocable.
+```bash
+python3 bridge.py                          # optional: VULNTEL_API_KEY=...
+# or: docker build -t vulntel-mcp . && docker run -i --rm vulntel-mcp
+```
 
 ---
 
-For **authorized** security research and bug-bounty work, only on targets you are permitted to test. The server returns facts, not attacks; output is decision support, not a substitute for your own verification.
+## Why this, and not another NVD wrapper
 
-MIT licensed, see [LICENSE](LICENSE). The hosted service at mcp.vulntel.com is free to use under the [terms](https://vulntel.com/terms).
+| Capability | vulntel | Raw NVD/OSV wrapper MCPs | Vulners MCP | VulnCheck MCP | h1-brain |
+|---|---|---|---|---|---|
+| Hosting & trial | Hosted, 9 tools keyless | Local setup + NVD key | Hosted ($0 tier = 100/mo) | Local (token required) | Local + H1 token |
+| Exploit priority | KEV + EPSS + SSVC + Metasploit | Raw CVSS only | CVSS + Pro exploit | First-party KEV + exploits | N/A (reports only) |
+| Hallucinated CVE check | `verify_cve_claim` per assertion | No | No | No | No |
+| Banner distro backports | Debian, Ubuntu, Alpine (670k rows) | Upstream CPE only | Linux pkg lists only | Upstream + advisories | N/A |
+| Disclosed bounty mechanics | 14,648 H1 reports + `tried=` loop | No | No | No | 3,600+ + your private H1 |
+
+## Catch Hallucinated CVEs (`verify_cve_claim`)
+
+AI agents invent CVE IDs and misstate versions, severity, and exploitation status. `verify_cve_claim` checks every claim against NVD, OSV, GHSA, CISA KEV, and distro trackers (live output, trimmed):
+
+```text
+verify_cve_claim("CVE-2025-99999")
+  -> exists: false    "No record in NVD / OSV / GHSA. Likely hallucinated or not-yet-published."
+
+verify_cve_claim("CVE-2021-44228", product="Apache Struts", severity="medium", exploited=false)
+  refuted  "not exploited"          ->  in CISA KEV (added 2021-12-10)
+  refuted  "severity medium"        ->  actual CVSS 10.0, P1
+  refuted  "affects Apache Struts"  ->  no product matching "Apache Struts"
+```
+
+## Debian, Ubuntu & Alpine Backport Verdicts from Server Banners
+
+Distros backport security fixes without bumping the upstream version, so raw NVD lookups call patched Linux servers vulnerable. Paste a banner verbatim into `check_technology` or [vulntel.com/check](https://vulntel.com/check):
+
+```text
+check_technology("OpenSSH_9.2p1 Debian-2+deb12u3")
+  -> distro_fix (Debian 12): CVE-2024-6387 (regreSSHion) FIXED in 1:9.2p1-2+deb12u3 (DSA-5724-1)
+  -> still_affected:         CVE-2025-26465              fixed only in 1:9.2p1-2+deb12u5
+```
+
+## Exploitation-First CVE Priority (SSVC, CISA KEV & EPSS)
+
+`check_technology`, `hunt_plan`, and `enrich_cve` fuse NVD, CISA KEV, FIRST EPSS, CISA SSVC, and Metasploit modules into P1 to P4 priority, and resolve ~2,100 vendor-qualified product aliases cleanly without silent false zeros:
+
+```text
+hunt_plan(["craftcms 4.4", "nginx", "keycloak"])
+  #1  craftcms 4.4    97 CVEs, 12 high-risk (CWE-94 code injection x7, 2 exploited)
+      dig here: P1 KEV EPSS 99.8  CVE-2025-32432  unauthenticated RCE (CVSS 10)  4.4 AFFECTED, fixed in 4.14.15
+  #2  nginx           HTTP/2 Rapid Reset CVE-2023-44487 (KEV)
+  #3  keycloak        recurring_loci CWE-287 auth x12
+
+enrich_cve("CVE-2024-3400")   PAN-OS GlobalProtect
+  P1  KEV  CVSS 10.0  EPSS 99.95    SSVC exploitation=active, automatable=yes, technical_impact=total
+  Metasploit: exploit/linux/http/panos_telemetry_cmd_exec  |  Public PoC: 44 repos
+```
+
+## 14,648 Disclosed Bug-Bounty Attack Mechanics
+
+From 14,648 disclosed HackerOne reports (10,943 distilled into product-agnostic `source -> sink -> trigger -> preconditions` cards), vulntel transfers attack mechanics across products:
+
+- `find_attack_approaches(query, tried=...)`: pass the bug classes you already tested in `tried=` so the loop ranks non-obvious techniques instead of repeating IDOR/XSS.
+- `find_continuations(position)`: matches your mid-hunt attacker position to concrete `UNVERIFIED` next steps with a `decisive_check`.
+- `program_outcome_prior("hackerone:gitlab")`: empirical bug-class distribution and lift over the global HackerOne baseline.
+- `assist_submission(finding)`: grounded precedent brief with `citations_grounded` guard.
+- `search_vulns(cve_id=...)` / `search_vulns(query=...)` / `search_vulns(days=7)`: semantic mechanism-siblings across products (Log4Shell JNDI -> Apache Karaf, Flume) or newly exploited CVEs.
+
+## Fresh Bug-Bounty Scope Without Re-Add Noise
+
+`new_in_scope` (also published weekly at [vulntel.com/scope](https://vulntel.com/scope) and per program at [vulntel.com/scope/programs](https://vulntel.com/scope/programs)) tracks 924 active programs across HackerOne, Bugcrowd, Intigriti, and YesWeHack, filtering re-added and renamed assets against scope history back to 2018 and joining cached stacks (`observe`) plus repository advisories.
+
+## Pair with Burp MCP, Caido, Strix or Shannon
+
+Use an execution MCP (PortSwigger Burp MCP, Caido) or autonomous pentest harness (Strix, Shannon, PentAGI) to touch targets, and connect **vulntel** as the intelligence and fact-check layer so the agent prioritizes real exploitability, avoids distro-backport false positives, and never submits hallucinated CVEs.
+
+### Force your agent to reach for it: it won't on its own
+
+Left alone, an agent answers from training data. Paste this operating loop into your `CLAUDE.md`, Cursor rules, or system prompt:
+
+```text
+You have the vulntel MCP. Your own CVE knowledge is a guess to be verified: prefer the corpus.
+Operating loop, in order:
+1. Choosing / scoping a bounty program -> new_in_scope and program_outcome_prior.
+2. Live host -> observe (poll until status="ready"). Mine endpoints[], recurring_loci, and affected[].
+3. Product + version or server banner -> check_technology / hunt_plan (checks Debian/Ubuntu/Alpine backports).
+4. Before asserting ANY CVE / "affects X" / "severity Y" / "exploited" -> verify_cve_claim. Never cite from memory.
+5. Feasibility of one CVE -> enrich_cve; find copied vulnerable code -> search_public_code.
+6. Hunting a class -> find_attack_approaches with a growing tried=[] list; run on target.
+7. Stuck mid-hunt -> find_continuations(position) for next steps + decisive_check.
+8. Submitting -> assist_submission; before trusting "nothing found" -> corpus_stats.
+```
+
+## Prompts (slash commands) and all 13 tools
+
+Four built-in MCP prompts sequence the tools (`/vulntel:hunt`, `/vulntel:check-banner`, `/vulntel:triage-cve`, `/vulntel:new-scope`). Speaks MCP `2026-07-28` and earlier versions back to `2024-11-05`.
+
+| Tool | Auth | Returns |
+|---|---|---|
+| `check_technology` | Keyless | Ranked CVEs (NVD + OSV) + Debian/Ubuntu/Alpine banner backport verdicts |
+| `hunt_plan` | Keyless | Stack dig-order + recurring CWE loci |
+| `enrich_cve` | Keyless | CVSS, KEV, EPSS, SSVC, Metasploit + live PoC repos |
+| `verify_cve_claim` | Keyless | Per-assertion `supported` / `refuted` / `unverifiable` + evidence |
+| `search_vulns` | Keyless | Semantic + keyword search, mechanism-siblings, or recent KEV/high-EPSS window |
+| `corpus_stats` | Keyless | Live corpus counts and freshness age |
+| `find_attack_approaches` | Keyless | Transferable H1 attack mechanics with `tried=` novelty loop |
+| `find_continuations` | Keyless | Next moves from your attacker position + `decisive_check` |
+| `program_outcome_prior` | Keyless | Empirical disclosed bug-class distribution + lift per H1 program |
+| `observe` | Free key | Live JS-bundle backend recovery + endpoints + corpus join |
+| `new_in_scope` | Free key | Fresh scope additions (re-adds/renames filtered) + stacks + repo advisories |
+| `search_public_code` | Free key | Exact code string search across public repositories |
+| `assist_submission` | Free key | Grounded submission brief + `citations_grounded` check |
+
+Full argument reference and live examples: **[TOOLS.md](TOOLS.md)**. Companion MIT-licensed **[bug-bounty-hunting skill & playbook](bug-bounty-hunting/)**.
+
+---
+
+## Get a free key & terms
+
+- **Free key (60 calls/min, all 13 tools):** **[mcp.vulntel.com/signup](https://mcp.vulntel.com/signup)** or email [rozetyp@gmail.com](mailto:rozetyp@gmail.com?subject=vulntel%20key).
+- **Authorized defensive research and bug-bounty testing only.** MIT licensed ([LICENSE](LICENSE)); hosted service governed by [vulntel.com/terms](https://vulntel.com/terms) and [vulntel.com/data-handling](https://vulntel.com/data-handling).

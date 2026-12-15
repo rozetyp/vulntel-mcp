@@ -45,7 +45,7 @@ shift is always from intended behavior to implicit assumption, trust, and bounda
 | A 'low' info leak | "That is a P4." | "What does it **let me do**? Map / oracle / building block for a chain?" |
 | A feature flag / config | "That toggles X." | "Is the gate **server-side**, or can I flip it client-side and walk in?" |
 
-### The generative moves (run each explicitly — 5 core moves only)
+### The generative moves (run each explicitly: 5 core moves only)
 
 **1. Attack the assumption.** Enumerate silent assumptions (*validated upstream, unguessable ID, server-side check, string type*) and violate them systematically.
 
@@ -57,8 +57,8 @@ shift is always from intended behavior to implicit assumption, trust, and bounda
 
 **5. Verify + Log.** Use `verify_cve_claim` before any CVE claim. Read fixes from `enrich_cve`. If you run the optional hunt-memory MCP, log the outcome to its tree (sustainable, not one-off).
 
-(The skill now explicitly limits to these 5 high-signal moves per the 7±2 principle. Full detail remains below for reference.)
-  FAILED check, never "it does not feel right."
+(The skill now explicitly limits to these 5 high-signal moves per the 7+-2 principle. Full detail remains below for reference.)
+
 - **Take the overlooked path.** Everyone crowds the glamorous RCE on the front door. Go where they do not:
   the deprecated v1 API still running unpatched, the mobile/desktop app's extra endpoints, the
   error/exception/timeout path, the old auth flow left enabled during a migration, the race window nobody
