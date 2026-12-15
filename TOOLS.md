@@ -3,7 +3,7 @@
 13 tools over Streamable HTTP: **eight CVE-intelligence** tools (source-grounded,
 fused from NVD, CISA KEV, FIRST EPSS, OSV/GHSA, CISA Vulnrichment/SSVC, plus the Debian, Ubuntu and
 Alpine security trackers' fixed builds), **four bug-bounty mechanic-transfer** tools distilled from
-14,648 disclosed reports, and `new_in_scope` for fresh scope. The server lays out facts, ranked
+14k+ disclosed reports, and `new_in_scope` for fresh scope. The server lays out facts, ranked
 context, and transferable precedent from public reports, never a working exploit built for your target. Your agent reasons; the target
 decides what survives.
 
@@ -13,7 +13,7 @@ decides what survives.
 > instead of its memory. **Numbers in the examples below are point-in-time and drift daily**: call
 > `corpus_stats` for live figures.
 
-Need an endpoint? Nine tools work without a key (25 calls a day per IP address). `observe`, `new_in_scope`, `search_public_code` and `assist_submission` need a free key; see [Get a key](README.md#get-a-key).
+Need a key? Nine tools work without a key (25 calls a day per IP address). `observe`, `new_in_scope`, `search_public_code` and `assist_submission` need a free key; see [Get a free key](README.md#get-a-free-key--terms).
 
 ---
 
@@ -287,7 +287,7 @@ corpus_stats()
 ## `find_attack_approaches`
 
 Bug-bounty **mechanic transfer**: given a target, CVE, or bug class, retrieve the human *attack
-approaches*: distilled from 14,648 disclosed, paid reports: that transfer to it. Each is a
+approaches*: distilled from 14k+ disclosed, paid reports: that transfer to it. Each is a
 product-agnostic mechanic (`source → sink → trigger → preconditions → impact`), **novelty-ranked** to
 surface the non-obvious move over the common playbook. **Reach for it when:** you're hunting a bug
 class on a target and want the moves that have actually paid elsewhere.

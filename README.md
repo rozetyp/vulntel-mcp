@@ -4,7 +4,7 @@
 
 [![try it: no key needed](https://img.shields.io/badge/try_it-no_key_needed-2ea44f)](#30-second-quickstart) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.vulntel%2Fmcp-5865F2)](https://registry.modelcontextprotocol.io/v0/servers?search=com.vulntel) [![Glama Connector](https://img.shields.io/badge/Glama-com.vulntel%2Fmcp-1f6feb)](https://glama.ai/mcp/connectors/com.vulntel/mcp) [![corpus: 450k CVEs](https://img.shields.io/badge/corpus-450k_CVEs,_daily-0f172a)](https://vulntel.com/tools)
 
-**Hosted vulnerability intelligence MCP server for AI security agents, Claude Code, Cursor, Cline, and bug-bounty workflows.** As of December 15, 2026, it fuses **450,635 CVEs** (NVD, 1,826 CISA KEV entries, 424,056 FIRST EPSS scores, OSV/GHSA, CISA SSVC, Metasploit), **670,283 Debian, Ubuntu, and Alpine distro backport fix verdicts**, and **14,648 publicly disclosed HackerOne reports** across **924 active bug-bounty programs**, refreshed daily.
+**Hosted vulnerability intelligence MCP server for AI security agents, Claude Code, Cursor, Cline, and bug-bounty workflows.** It fuses **450k+ CVEs** (NVD, CISA KEV, FIRST EPSS, OSV/GHSA, CISA SSVC, Metasploit), **670k+ Debian, Ubuntu, and Alpine distro backport fix verdicts**, and **14k+ publicly disclosed HackerOne reports** across **900+ active bug-bounty programs**, refreshed daily (`corpus_stats` returns today's exact counts).
 
 - **Web tools (no MCP client needed):** [Server Banner & CVE Hallucination Checker](https://vulntel.com/check) · [Live Weaponized & KEV-Silent CVEs](https://vulntel.com/exploited) · [Weekly New in Bug Bounty Scope](https://vulntel.com/scope) · [924 Active Bug Bounty Programs](https://vulntel.com/scope/programs)
 - **Full docs & empirical studies:** [vulntel.com](https://vulntel.com) · [TOOLS.md](TOOLS.md) · [API & MCP comparison](https://vulntel.com/vulnerability-intelligence-api-comparison)
@@ -53,7 +53,7 @@ python3 bridge.py                          # optional: VULNTEL_API_KEY=...
 | Exploit priority | KEV + EPSS + SSVC + Metasploit | Raw CVSS only | CVSS + Pro exploit | First-party KEV + exploits | N/A (reports only) |
 | Hallucinated CVE check | `verify_cve_claim` per assertion | No | No | No | No |
 | Banner distro backports | Debian, Ubuntu, Alpine (670k rows) | Upstream CPE only | Linux pkg lists only | Upstream + advisories | N/A |
-| Disclosed bounty mechanics | 14,648 H1 reports + `tried=` loop | No | No | No | 3,600+ + your private H1 |
+| Disclosed bounty mechanics | 14k+ H1 reports + `tried=` loop | No | No | No | 3,600+ + your private H1 |
 
 ## Catch Hallucinated CVEs (`verify_cve_claim`)
 
@@ -95,9 +95,9 @@ enrich_cve("CVE-2024-3400")   PAN-OS GlobalProtect
   Metasploit: exploit/linux/http/panos_telemetry_cmd_exec  |  Public PoC: 44 repos
 ```
 
-## 14,648 Disclosed Bug-Bounty Attack Mechanics
+## 14k+ Disclosed Bug-Bounty Attack Mechanics
 
-From 14,648 disclosed HackerOne reports (10,943 distilled into product-agnostic `source -> sink -> trigger -> preconditions` cards), vulntel transfers attack mechanics across products:
+From 14k+ disclosed HackerOne reports (10k+ distilled into product-agnostic `source -> sink -> trigger -> preconditions` cards), vulntel transfers attack mechanics across products:
 
 - `find_attack_approaches(query, tried=...)`: pass the bug classes you already tested in `tried=` so the loop ranks non-obvious techniques instead of repeating IDOR/XSS.
 - `find_continuations(position)`: matches your mid-hunt attacker position to concrete `UNVERIFIED` next steps with a `decisive_check`.
@@ -132,7 +132,7 @@ Operating loop, in order:
 
 ## Prompts (slash commands) and all 13 tools
 
-Four built-in MCP prompts sequence the tools (`/vulntel:hunt`, `/vulntel:check-banner`, `/vulntel:triage-cve`, `/vulntel:new-scope`). Speaks MCP `2026-07-28` and earlier versions back to `2024-11-05`.
+Four built-in MCP prompts sequence the tools (`/vulntel:hunt`, `/vulntel:check-banner`, `/vulntel:triage-cve`, `/vulntel:new-scope`). Speaks MCP protocol `2025-11-25` over Streamable HTTP.
 
 | Tool | Auth | Returns |
 |---|---|---|
@@ -156,5 +156,5 @@ Full argument reference and live examples: **[TOOLS.md](TOOLS.md)**. Companion M
 
 ## Get a free key & terms
 
-- **Free key (60 calls/min, all 13 tools):** **[mcp.vulntel.com/signup](https://mcp.vulntel.com/signup)** or email [rozetyp@gmail.com](mailto:rozetyp@gmail.com?subject=vulntel%20key).
+- **Free key (60 calls/min, all 13 tools):** **[mcp.vulntel.com/signup](https://mcp.vulntel.com/signup)** or email [support@vulntel.com](mailto:support@vulntel.com?subject=vulntel%20key).
 - **Authorized defensive research and bug-bounty testing only.** MIT licensed ([LICENSE](LICENSE)); hosted service governed by [vulntel.com/terms](https://vulntel.com/terms) and [vulntel.com/data-handling](https://vulntel.com/data-handling).

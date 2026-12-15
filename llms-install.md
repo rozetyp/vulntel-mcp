@@ -35,7 +35,7 @@ With a key, either add a header or put it in the URL:
 }
 ```
 
-(or `"url": "https://mcp.vulntel.com/mcp?key=YOUR_KEY"`)
+(Prefer the header. Only if your client cannot send headers, use `"url": "https://mcp.vulntel.com/mcp?key=YOUR_KEY"`: a key in a URL can end up in logs, shell history and screenshots.)
 
 ## Other clients
 
