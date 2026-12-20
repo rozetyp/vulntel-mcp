@@ -49,10 +49,10 @@ python3 bridge.py                          # optional: VULNTEL_API_KEY=...
 
 | Capability | vulntel | Raw NVD/OSV wrapper MCPs | Vulners MCP | VulnCheck MCP | h1-brain |
 |---|---|---|---|---|---|
-| Hosting & trial | Hosted, 9 tools keyless | Local setup + NVD key | Hosted ($0 tier = 100/mo) | Local (token required) | Local + H1 token |
+| Hosting & trial | Hosted, 9 tools keyless | Local, or hosted keyless (e.g. cve.now) | Hosted ($0 tier = 100/mo) | Local (token required) | Local + H1 token |
 | Exploit priority | KEV + EPSS + SSVC + Metasploit | Raw CVSS only | CVSS + Pro exploit | First-party KEV + exploits | N/A (reports only) |
 | Hallucinated CVE check | `verify_cve_claim` per assertion | No | No | No | No |
-| Banner distro backports | Debian, Ubuntu, Alpine (670k rows) | Upstream CPE only | Linux pkg lists only | Upstream + advisories | N/A |
+| Banner distro backports | Debian, Ubuntu, Alpine (680k rows), hosted | Mostly upstream CPE; a few local tools add distro data | Linux pkg lists only | Upstream + advisories | N/A |
 | Disclosed bounty mechanics | 14k+ H1 reports + `tried=` loop | No | No | No | 3,600+ + your private H1 |
 
 ## Catch Hallucinated CVEs (`verify_cve_claim`)

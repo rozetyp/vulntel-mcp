@@ -287,10 +287,10 @@ corpus_stats()
 ## `find_attack_approaches`
 
 Bug-bounty **mechanic transfer**: given a target, CVE, or bug class, retrieve the human *attack
-approaches*: distilled from 14k+ disclosed, paid reports: that transfer to it. Each is a
+approaches*: distilled from 14k+ publicly disclosed HackerOne reports: that transfer to it. Each is a
 product-agnostic mechanic (`source → sink → trigger → preconditions → impact`), **novelty-ranked** to
 surface the non-obvious move over the common playbook. **Reach for it when:** you're hunting a bug
-class on a target and want the moves that have actually paid elsewhere.
+class on a target and want the moves that have actually worked elsewhere.
 
 | arg | type | default | notes |
 |---|---|---|---|
