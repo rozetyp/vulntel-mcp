@@ -6,7 +6,7 @@ and writes JSON-RPC responses back to stdout. Uses Python 3 stdlib only.
 
 Environment variables:
   VULNTEL_API_KEY   Optional free key from https://mcp.vulntel.com/signup
-                    (without it, 9 tools run keyless at 25 calls/day per IP).
+                    (without it, 9 tools run keyless at 200 calls/day per IP).
   VULNTEL_MCP_URL   Override endpoint (default: https://mcp.vulntel.com/mcp).
 """
 import json

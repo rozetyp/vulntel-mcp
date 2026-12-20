@@ -4,7 +4,7 @@
 
 [![try it: no key needed](https://img.shields.io/badge/try_it-no_key_needed-2ea44f)](#30-second-quickstart) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.vulntel%2Fmcp-5865F2)](https://registry.modelcontextprotocol.io/v0/servers?search=com.vulntel) [![Glama Connector](https://img.shields.io/badge/Glama-com.vulntel%2Fmcp-1f6feb)](https://glama.ai/mcp/connectors/com.vulntel/mcp) [![corpus: 450k CVEs](https://img.shields.io/badge/corpus-450k_CVEs,_daily-0f172a)](https://vulntel.com/tools)
 
-**Hosted vulnerability intelligence MCP server for AI security agents, Claude Code, Cursor, Cline, and bug-bounty workflows.** It fuses **450k+ CVEs** (NVD, CISA KEV, FIRST EPSS, OSV/GHSA, CISA SSVC, Metasploit), **670k+ Debian, Ubuntu, and Alpine distro backport fix verdicts**, and **14k+ publicly disclosed HackerOne reports** across **900+ active bug-bounty programs**, refreshed daily (`corpus_stats` returns today's exact counts).
+**Free hosted vulnerability intelligence MCP server for security teams and bug-bounty hunters, built for AI agents (Claude Code, Cursor, Cline).** Your agent can ask whether an exact server build is really patched (distros backport fixes without changing the version), whether a CVE is exploited today, and, on a bounty program, which bug types have landed there and how similar bugs were found in **14k+ publicly disclosed HackerOne reports**. Underneath: **450k+ CVEs** (NVD, CISA KEV, FIRST EPSS, OSV/GHSA, CISA SSVC, Metasploit), **670k+ Debian, Ubuntu, and Alpine distro backport fix verdicts**, and **900+ active bug-bounty programs**, refreshed daily (`corpus_stats` returns today's exact counts).
 
 - **Web tools (no MCP client needed):** [Server Banner & CVE Hallucination Checker](https://vulntel.com/check) · [Live Weaponized & KEV-Silent CVEs](https://vulntel.com/exploited) · [Weekly New in Bug Bounty Scope](https://vulntel.com/scope) · [924 Active Bug Bounty Programs](https://vulntel.com/scope/programs)
 - **Full docs & empirical studies:** [vulntel.com](https://vulntel.com) · [TOOLS.md](TOOLS.md) · [API & MCP comparison](https://vulntel.com/vulnerability-intelligence-api-comparison)
@@ -13,7 +13,7 @@
 
 ## 30-Second Quickstart
 
-**1. Claude Code (no API key required to try 9 tools, 25 calls/day per IP):**
+**1. Claude Code (no API key required to try 9 tools, 200 calls/day per IP):**
 
 ```bash
 claude mcp add --transport http vulntel https://mcp.vulntel.com/mcp

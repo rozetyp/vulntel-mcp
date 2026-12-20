@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.vulntel/mcp",
   "title": "vulntel",
-  "description": "Free hosted CVE intel for bug-bounty agents: CVE fact-check, attack approaches from paid H1 reports",
+  "description": "Free CVE intel for security and bug-bounty agents: is this build patched, what lands on a program",
   "websiteUrl": "https://vulntel.com",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "repository": {
     "url": "https://github.com/rozetyp/vulntel-mcp",
     "source": "github"
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional bearer token. Without one, nine of the 13 tools run 25 times a day per IP address (the answers say how many calls are left). A free key from https://mcp.vulntel.com/signup lifts that to 60 calls a minute and adds observe, new_in_scope, assist_submission and search_public_code: send Bearer <your-key>.",
+          "description": "Optional bearer token. Without one, nine of the 13 tools run 200 times a day per IP address (the answers say how many calls are left). A free key from https://mcp.vulntel.com/signup lifts that to 60 calls a minute and adds observe, new_in_scope, assist_submission and search_public_code: send Bearer <your-key>.",
           "isRequired": false,
           "isSecret": true
         }

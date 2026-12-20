@@ -3,7 +3,7 @@
 vulntel is a **hosted remote MCP server**. There is nothing to download, build or run locally.
 
 - Endpoint (Streamable HTTP): `https://mcp.vulntel.com/mcp`
-- No key needed to connect. Nine of the 13 tools run keyless on a daily trial (25 calls per IP address).
+- No key needed to connect. Nine of the 13 tools run keyless on a daily trial (200 calls per IP address).
 - A free key unlocks all 13 tools at 60 calls a minute: https://mcp.vulntel.com/signup (sent by email).
 
 ## Cline

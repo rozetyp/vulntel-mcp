@@ -13,7 +13,7 @@ decides what survives.
 > instead of its memory. **Numbers in the examples below are point-in-time and drift daily**: call
 > `corpus_stats` for live figures.
 
-Need a key? Nine tools work without a key (25 calls a day per IP address). `observe`, `new_in_scope`, `search_public_code` and `assist_submission` need a free key; see [Get a free key](README.md#get-a-free-key--terms).
+Need a key? Nine tools work without a key (200 calls a day per IP address). `observe`, `new_in_scope`, `search_public_code` and `assist_submission` need a free key; see [Get a free key](README.md#get-a-free-key--terms).
 
 ---
 
